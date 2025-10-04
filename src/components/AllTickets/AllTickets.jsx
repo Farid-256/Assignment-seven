@@ -61,7 +61,7 @@ const AllTickets = ({ fetchData, hundleTicketClick, hundleCompliteCount }) => {
               {clickCards.map((ticket) => (
                 <li
                   key={ticket.id}
-                  className="flex justify-between items-center bg-gray-300 p-2 py-1 border-2 border-yellow-500 rounded-xl"
+                  className="flex justify-between items-center bg-gray-300 p-2 py-1 border-2 border-yellow-400 rounded-xl"
                 >
                   <span className="text-sm">{ticket.title}</span>
                   <button
