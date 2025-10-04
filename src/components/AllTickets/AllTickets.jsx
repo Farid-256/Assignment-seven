@@ -3,35 +3,35 @@ import Ticket from '../Ticket/Ticket';
 import { toast } from 'react-toastify';
 
 const AllTickets = ({ fetchData, hundleTicketClick, hundleCompliteCount }) => {
-  // ✅ Fetch data once and store in state (so it can update)
+
   const initialTickets = use(fetchData);
   const [allTickets, setAllTickets] = useState(initialTickets);
   const [clickCards, setClickCards] = useState([]);
   const [resolvedCards, setResolvedCards] = useState([]);
 
-  // ✅ When a ticket is added to task status
+
   const hundleClickCards = (ticket) => {
     if (!clickCards.find((t) => t.id === ticket.id)) {
       setClickCards([...clickCards, ticket]);
     }
   };
 
-  // ✅ When a ticket is completed
+
   const hundleComplite = (ticket) => {
-    // Remove from in-progress (Task Status)
+
     const remaining = clickCards.filter((t) => t.id !== ticket.id);
     setClickCards(remaining);
 
-    // ✅ Remove from main ticket list
+
     setAllTickets(allTickets.filter((t) => t.id !== ticket.id));
 
-    // ✅ Add to resolved list
+
     setResolvedCards([...resolvedCards, { ...ticket, status: 'Resolved' }]);
 
-    // ✅ Update banner counts
+
     hundleCompliteCount();
 
-    // ✅ Toast message
+
     toast.success(`"${ticket.title}" moved to Resolved ✅`);
   };
 
@@ -42,7 +42,7 @@ const AllTickets = ({ fetchData, hundleTicketClick, hundleCompliteCount }) => {
       </div>
 
       <div className="flex justify-between gap-2">
-        {/* ===== All Customer Tickets ===== */}
+  
         <div className="w-[75%] grid grid-cols-2 gap-4">
           {allTickets.map((ticket) => (
             <Ticket
@@ -54,9 +54,9 @@ const AllTickets = ({ fetchData, hundleTicketClick, hundleCompliteCount }) => {
           ))}
         </div>
 
-        {/* ===== Sidebar ===== */}
+  
         <div className="bg-white w-[22%] rounded-lg p-3">
-          {/* Task Status */}
+
           <aside className="border-b border-yellow-400 py-3">
             <h1 className="font-bold mb-2">Task Status</h1>
             <h5 className="text-xs mb-3 text-gray-400">
@@ -80,7 +80,7 @@ const AllTickets = ({ fetchData, hundleTicketClick, hundleCompliteCount }) => {
             </ol>
           </aside>
 
-          {/* Resolved Tasks */}
+
           <aside className="mt-5">
             <h1 className="font-bold mb-2">Resolved Task</h1>
             {resolvedCards.length === 0 ? (
