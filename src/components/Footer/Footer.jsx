@@ -5,7 +5,7 @@ import m from '../../assets/massage.png'
 
 const Footer = () => {
     return (
-        <div className='bg-black text-white px-20 py-10'>
+        <div className='bg-black text-white px-20 py-8'>
             <section className='flex justify-between border-b border-gray-800 pb-5'>
                 <div className='space-y-2'>
                     <h1 className='text-2xl'>CS — Ticket System</h1>
