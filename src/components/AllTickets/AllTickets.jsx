@@ -9,7 +9,6 @@ const AllTickets = ({ fetchData, hundleTicketClick, hundleCompliteCount }) => {
   const [clickCards, setClickCards] = useState([]);
   const [resolvedCards, setResolvedCards] = useState([]);
 
-
   const hundleClickCards = (ticket) => {
     if (!clickCards.find((t) => t.id === ticket.id)) {
       setClickCards([...clickCards, ticket]);
@@ -22,17 +21,13 @@ const AllTickets = ({ fetchData, hundleTicketClick, hundleCompliteCount }) => {
     const remaining = clickCards.filter((t) => t.id !== ticket.id);
     setClickCards(remaining);
 
-
     setAllTickets(allTickets.filter((t) => t.id !== ticket.id));
-
 
     setResolvedCards([...resolvedCards, { ...ticket, status: 'Resolved' }]);
 
-
     hundleCompliteCount();
 
-
-    toast.success(`"${ticket.title}" moved to Resolved ✅`);
+    toast.success(`"${ticket.title}" moved to Resolved`);
   };
 
   return (
